@@ -1,170 +1,91 @@
+# P2P File Sharing Web App
 
-## 👉 Get Started
-Install dependencies
-```
+A peer-to-peer file sharing application built with WebRTC DataChannels that supports large file transfers directly between browsers.
+
+## Features
+
+- **Direct P2P Connection**: Files are transferred directly between browsers without uploading to a server
+- **Large File Support**: Handles files of any size using 1MB chunking
+- **Pause/Resume**: Transfer control with byte offset tracking
+- **Modern UI**: Clean, responsive interface with real-time progress tracking
+- **WebRTC DataChannels**: Reliable, low-latency data transfer
+- **Signaling Server**: Node.js + WebSocket for peer discovery and connection setup
+
+## How It Works
+
+1. **Signaling**: Peers connect to a WebSocket signaling server for discovery and connection setup
+2. **WebRTC Setup**: Peers establish a direct connection using WebRTC with STUN servers
+3. **Data Channel**: A reliable, ordered data channel is created for file transfer
+4. **File Chunking**: Large files are split into 1MB chunks for efficient transfer
+5. **Progress Tracking**: Real-time progress updates with transfer speed calculation
+6. **Pause/Resume**: Transfer can be paused and resumed at any point
+
+## Installation
+
+1. Install dependencies:
+```bash
 npm install
 ```
-Update your `.env` file with values for each environment variable
-```
-API_KEY=AIzaSyBkkFF0XhNZeWuDmOfEhsgdfX1VBG7WTas
-etc ...
-```
-Install the Vercel CLI
-```
-npm install -g vercel
-```
-Link codebase to a Vercel project and run development server
-```
-vercel dev
-```
-When the above command completes you'll be able to view your website at `http://localhost:3000`.
 
-_Note: You can run just the front-end with `npm run start`, but `vercel dev` also handles running your API endpoints (located in the `/api` directory)._
-
-## 🥞 Stack
-This project uses the following libraries and services:
-- Framework - [Create React App](https://create-react-app.dev) with React Router
-- UI Kit - [Bulma](https://bulma.io)
-- Authentication - [Auth0](https://auth0.com)
-- Database - [Cloud Firestore](https://firebase.google.com/products/firestore)
-- Payments - [Stripe](https://stripe.com)
-- Newsletter - [Mailchimp](https://mailchimp.com)
-- Contact Form - [Airtable](https://airtable.com)
-- Analytics - [Google Analytics](https://googleanalytics.com)
-- Hosting - [Vercel](https://vercel.com)
-
-
-## 📚 Guide
-
-<details> <summary><b>Styles</b></summary> <p> You can edit Bulma SASS variables in the global stylesheet located at <code><a href="src/styles/global.scss">src/styles/global.scss</a></code>. Variables allow you to control global styles (like colors and fonts), as well as element specific styles (like button padding). Before overriding Bulma elements with custom style check the <a href="https://bulma.io/documentation">Bulma docs</a> to see if you can do what need by tweaking a SASS variable. </p> <p> Custom styles are located in their related component's directory. For example, if any custom style is applied to the Navbar component you'll find it in <code>src/components/Navbar.scss</code>. We ensure custom styles are scoped to their component by prepending the classname with the component name (such as <code>.Navbar__brand</code>). This ensures styles never affect elements in other components. If styles need to be re-used in multiple components consider creating a new component that encapsulates that style and structure and using that component in multiple places. </p> </details>
-
-<details>
-<summary><b>Routing</b></summary>
-<p>
-  This project uses <a target="_blank" href="https://reacttraining.com/react-router/web/guides/quick-start">React Router</a> and includes a convenient <code>useRouter</code> hook (located in <code><a href="src/util/router.js">src/util/router.js</a></code>) that wraps React Router and gives all the route methods and data you need.
-
-```js
-import { Link, useRouter } from './../util/router.js';
-
-function MyComponent(){
-  // Get the router object
-  const router = useRouter();
-
-  // Get value from query string (?postId=123) or route param (/:postId)
-  console.log(router.query.postId);
-
-  // Get current pathname
-  console.log(router.pathname)
-
-  // Navigate with the <Link> component or with router.push()
-  return (
-    <div>
-      <Link to="/about">About</Link>
-      <button onClick={(e) => router.push('/about')}>About</button>
-    </div>
-  );
-}
-```
-</p>
-</details>
-
-<details>
-<summary><b>Authentication</b></summary>
-<p>
-  This project uses <a href="https://auth0.com">Auth0</a> and includes a convenient <code>useAuth</code> hook (located in <code><a href="src/util/auth.js">src/util/auth.js</a></code>) that wraps Auth0 and gives you common authentication methods. Depending on your needs you may want to edit this file and expose more Auth0 functionality.
-
-```js
-import { useAuth } from './../util/auth.js';
-
-function MyComponent(){
-  // Get the auth object in any component
-  const auth = useAuth();
-
-  // Depending on auth state show signin or signout button
-  // auth.user will either be an object, null when loading, or false if signed out
-  return (
-    <div>
-      {auth.user ? (
-        <button onClick={(e) => auth.signout()}>Signout</button>
-      ) : (
-        <button onClick={(e) => auth.signin('hello@divjoy.com', 'yolo')}>Signin</button>
-      )}
-    </div>
-  );
-}
-```
-</p>
-</details>
-
-<details>
-<summary><b>Database</b></summary>
-<p>
-  This project uses <a href="https://firebase.google.com/products/firestore">Cloud Firestore</a> and includes some data fetching hooks to get you started (located in <code><a href="src/util/db.js">src/util/db.js</a></code>). You'll want to edit that file and add any additional query hooks you need for your project.
-
-```js
-import { useAuth } from './../util/auth.js';
-import { useItemsByOwner } from './../util/db.js';
-import ItemsList from './ItemsList.js';
-
-function ItemsPage(){
-  const auth = useAuth();
-
-  // Fetch items by owner
-  // Returned status value will be "idle" if we're waiting on 
-  // the uid value or "loading" if the query is executing.
-  const uid = auth.user ? auth.user.uid : undefined;
-  const { data: items, status } = useItemsByOwner(uid);
-
-  // Once we have items data render ItemsList component
-  return (
-    <div>
-      {(status === "idle" || status === "loading") ? (
-        <span>One moment please</span>
-      ) : (
-        <ItemsList data={items}>
-      )}
-    </div>
-  );
-}
-```
-</p>
-</details>
-
-<details>
-<summary><b>Deployment</b></summary>
-<p>
-Install the Vercel CLI
-
-```
-npm install -g vercel
+2. Start the server:
+```bash
+npm start
 ```
 
-Add each variable from your `.env` file to your Vercel project, including the ones prefixed with "REACT_APP_". You'll be prompted to enter its value and choose one or more environments (development, preview, or production). See <a target="_blank" href="https://vercel.com/docs/environment-variables">Vercel Environment Variables</a> to learn more about how this works, how to update values through the Vercel UI, and how to use secrets for extra security.
+3. Open your browser and navigate to `http://localhost:3000`
 
+## Usage
+
+1. **Open Multiple Tabs**: Open the application in multiple browser tabs or windows
+2. **Connect Peers**: Click "Connect" next to a peer in the connection panel
+3. **Select File**: Choose a file to share using the file input
+4. **Send File**: Click "Send File" to start the transfer
+5. **Monitor Progress**: Watch the progress bar and transfer log
+6. **Pause/Resume**: Use the pause and resume buttons as needed
+
+## Technical Details
+
+### File Chunking
+- Files are split into 1MB chunks for optimal transfer performance
+- Each chunk is sent with metadata including index and size
+- Chunks are reassembled in order on the receiving end
+
+### Transfer Control
+- Pause functionality stops sending new chunks
+- Resume continues from the last sent chunk
+- Byte offset tracking ensures no data loss
+
+### WebRTC Configuration
+- Uses Google's STUN servers for NAT traversal
+- Ordered, reliable data channel for file transfer
+- Automatic reconnection handling
+
+### Error Handling
+- Connection state monitoring
+- Automatic retry mechanisms
+- Graceful error recovery
+
+## Browser Compatibility
+
+- Chrome 56+
+- Firefox 52+
+- Safari 11+
+- Edge 79+
+
+## Security Considerations
+
+- Files are transferred directly between peers (not stored on server)
+- Signaling server only facilitates connection setup
+- No file content passes through the server
+- HTTPS recommended for production use
+
+## Development
+
+To run in development mode with auto-restart:
+```bash
+npm run dev
 ```
-vercel env add plain VARIABLE_NAME
-```
 
-Run this command to deploy to a unique preview URL. Your "preview" environment variables will be used.
+## License
 
-```
-vercel
-```
-
-Run this command to deploy to your production domain. Your "production" environment variables will be used.
-
-```
-vercel --prod
-```
-
-See <a target="_blank" href="https://vercel.com/docs/platform/deployments">Vercel Deployments</a> for more details.
-</p>
-</details>
-
-<details>
-<summary><b>Other</b></summary>
-<p>
-  This project was created using <a href="https://divjoy.com?ref=readme_other">Divjoy</a>, the React codebase generator. You can find more info in the <a href="https://docs.divjoy.com">Divjoy Docs</a>.
-</p>
-</details>
-  
+MIT License - feel free to use and modify as needed.
